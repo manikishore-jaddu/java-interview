@@ -1,0 +1,72 @@
+| Data Type   | Size    | Range                                                   | Default Value |
+| ----------- | ------- | ------------------------------------------------------- | ------------- |
+| **byte**    | 1 byte  | -128 to 127                                             | 0             |
+| **short**   | 2 bytes | -32,768 to 32,767                                       | 0             |
+| **int**     | 4 bytes | -2,147,483,648 to 2,147,483,647                         | 0             |
+| **long**    | 8 bytes | -9,223,372,036,854,775,808 to 9,223,372,036,854,775,807 | 0L            |
+| **float**   | 4 bytes | 6 to 7 decimal digits accuracy                          | 0.0f          |
+| **double**  | 8 bytes | 15 decimal digits accuracy                              | 0.0d          |
+| **char**    | 2 bytes | 0 to 65,535 (Unicode values)                            | '\u0000'      |
+| **boolean** | 1 bit   | true/false                                              | false         |
+ 1 bite is 8 bits based on this 2^8 or 2^16 will be there
+
+
+Byte range -128 to 127
+Short range -32768 to 32767
+Int range -2147483648 to 2147483647
+Long range -9223372036854775808 to 9223372036854775807
+Float range 1.4E-45 to 3.4028235E38
+Double range 4.9E-324 to 1.7976931348623157E308
+Char range 0 to 65535
+Boolean: Only true or false
+
+
+
+DownCasting :
+
+✅ Simple Analogy:
+
+Think of it like pouring water into a small cup:
+
+Your cup can hold 127 ml (byte max)
+
+You try to pour 130 ml → 3 ml spills out → you lose 3 ml
+
+That’s exactly what happens with downcasting.
+
+
+✅ 1. Memory Optimization
+
+A byte takes 1 byte (8 bits).
+
+An int takes 4 bytes (32 bits).
+
+If you know a value will always fit in byte (like 0–100), using a byte saves memory, especially when you have large arrays.
+
+
+🔥 Analogy:
+
+Think of it like containers:
+
+You have a small cup (byte) and a big jug (int).
+
+If you know you only need a sip → use the small cup → saves space.
+
+If you pour a large volume in a small cup → overflow → bad.
+
+//Because byte in Java is exactly 8 bits, and 8 bits can only represent 256 unique values.
+        // output -126 here the main thing 1 bit = 2 values and 2^8 = 256 in the bellow
+        // it works as 256-130 = -126 thats the output -128 to 127  (total 256 values)
+Why Not 300?
+
+Because 300 cannot be represented with 8 bits.
+
+Let’s check:
+
+To represent 300, you need at least 9 bits:
+
+2⁸ = 256 ❌ insufficient
+
+2⁹ = 512 ✅ enough to store 300
+
+So, 300 is outside the capacity of a byte.
